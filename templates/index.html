@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>World Cup 2026 AI Predictor</title>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <section class="intro-page" id="introPage">
+    <video id="introVideo" autoplay muted playsinline>
+      <source src="{{ url_for('static', filename='assets/World Cup 2026 - Official Intro.mp4') }}" type="video/mp4" />
+    </video>
+
+    <button class="skip-btn" id="skipBtn">Skip</button>
+    <button class="sound-btn" id="soundBtn">Sound</button>
+
+    <button class="enter-btn" id="enterBtn">
+      Enter
+    </button>
+  </section>
+
+  <header class="top-header">
+    <div class="brand-box">
+      <img src="{{ url_for('static', filename='assets/pngegg.png') }}" alt="World Cup Trophy" class="brand-logo" />
+
+      <div>
+        <div class="brand-title">FIFA WORLD CUP 2026</div>
+        <div class="brand-subtitle">AI MATCH PREDICTOR</div>
+      </div>
+    </div>
+
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="daysBox">00</strong>
+        <span>Days</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hoursBox">00</strong>
+        <span>Hours</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutesBox">00</strong>
+        <span>Minutes</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="secondsBox">00</strong>
+        <span>Seconds</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="left-panel">
+      <div class="hero-card">
+        <div>
+          <p class="eyebrow">Neural Network Model</p>
+          <h1>Predict World Cup 2026 matches</h1>
+          <p>
+            Choose two qualified teams and the Flask API will send the match data to the trained Python model.
+          </p>
+        </div>
+
+        <img src="{{ url_for('static', filename='assets/pngegg.png') }}" alt="Trophy" class="hero-trophy" />
+      </div>
+
+      <section class="predictor-card">
+        <div class="section-title">Match Prediction</div>
+
+        <div class="form-grid">
+          <label>
+            Home Team
+            <select id="homeTeamSelect">
+              <option value="">Loading teams...</option>
+            </select>
+          </label>
+
+          <label>
+            Away Team
+            <select id="awayTeamSelect">
+              <option value="">Loading teams...</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="options-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="neutralCheck" checked />
+            Neutral stadium
+          </label>
+
+          <button id="predictBtn" class="main-btn">
+            Predict Match
+          </button>
+        </div>
+
+        <div class="status-box" id="statusBox">
+          Select two teams to start prediction.
+        </div>
+      </section>
+
+      <section class="groups-section">
+        <div class="section-title">Qualified Teams Groups</div>
+        <div class="groups-grid" id="groupsGrid"></div>
+      </section>
+    </section>
+
+    <aside class="right-panel">
+      <div class="right-header">
+        <div class="right-title">Prediction Result</div>
+        <div class="right-subtitle">Powered by Flask + Neural Network</div>
+      </div>
+
+      <div class="result-card empty" id="resultCard">
+        <div class="empty-icon">⚽</div>
+        <h2>No prediction yet</h2>
+        <p>Choose two teams and click Predict Match.</p>
+      </div>
+
+      <div class="matches-panel">
+        <div class="section-title">Sample Matches</div>
+        <div id="sampleMatches"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" id="modalClose">×</button>
+
+      <div class="modal-title">AI Prediction</div>
+
+      <div class="modal-match">
+        <div class="modal-team">
+          <img id="modalHomeFlag" src="" alt="Home flag" />
+          <strong id="modalHomeName">Home</strong>
+        </div>
+
+        <div class="modal-vs">VS</div>
+
+        <div class="modal-team">
+          <img id="modalAwayFlag" src="" alt="Away flag" />
+          <strong id="modalAwayName">Away</strong>
+        </div>
+      </div>
+
+      <div class="winner-box" id="winnerBox">Waiting for result...</div>
+
+      <div class="probabilities" id="probabilitiesBox"></div>
+
+      <div class="feature-grid" id="featureGrid"></div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
